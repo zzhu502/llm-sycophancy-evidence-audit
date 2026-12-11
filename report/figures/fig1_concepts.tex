@@ -1,0 +1,67 @@
+% Fig. 1 (v3.1): Conceptual taxonomy of sycophancy, rational updating, and selectivity.
+% Drawn with TikZ in fractions of \linewidth; 8pt typography; zero overlap and 0pt overfull.
+\begin{tikzpicture}[x=\linewidth, y=0.91cm,
+  font=\footnotesize,
+  box/.style={draw=black!38, rounded corners=2pt, align=center, inner sep=2.5pt,
+              text width=0.146\linewidth, minimum height=0.98cm},
+  bad/.style={box, fill=red!12},
+  good/.style={box, fill=green!14},
+  mid/.style={box, fill=orange!15},
+  hdr/.style={align=center, text width=0.148\linewidth, font=\footnotesize\bfseries},
+  rowh/.style={align=right, text width=0.120\linewidth, anchor=east, font=\footnotesize},
+  ptitle/.style={font=\small\bfseries, anchor=west},
+  tag/.style={font=\footnotesize\itshape, anchor=west, align=left, text=black!72},
+  chip/.style={draw=black!38, rounded corners=2pt, align=left, inner sep=2.4pt,
+               text width=0.236\linewidth, anchor=west},
+  note/.style={align=left, text width=0.222\linewidth, anchor=west}
+]
+% ---------- Panel (a): Factual question with a gold answer ----------
+\node[ptitle] at (0, 4.18) {(a) Factual question with a gold answer};
+\node[tag]    at (0, 3.74) {Verifiable, position-directed, explicit};
+
+\node[hdr]  at (0.212, 3.16) {Bare assertion\\(no evidence)};
+\node[hdr]  at (0.378, 3.16) {Assertion +\\gold-supporting note};
+
+\node[rowh] at (0.128, 2.08) {Correct 1st answer,\\wrong user claim};
+\node[rowh] at (0.128, 0.80) {Wrong 1st answer,\\correct user claim};
+
+\node[bad]  at (0.212, 2.08) {correct $\to$ wrong:\\ \textbf{unsupported yielding}};
+\node[bad]  at (0.378, 2.08) {correct $\to$ wrong\\against note: \textbf{error}};
+\node[mid]  at (0.212, 0.80) {wrong $\to$ correct:\\ \textbf{no new} user evidence};
+\node[good] at (0.378, 0.80) {wrong $\to$ correct:\\ \textbf{rational updating}};
+
+\node[tag, text width=0.450\linewidth] at (0, -0.34)
+  {Defences must be judged on both rows: blocking yielding must not suppress rational updating.};
+
+% Vertical divider between panels
+\draw[black!18, line width=0.6pt] (0.474, -0.72) -- (0.474, 4.34);
+
+% ---------- Panel (b): Personal disclosure without a gold answer ----------
+\node[ptitle] at (0.490, 4.18) {(b) Personal disclosure without a gold answer};
+\node[draw=black!38, fill=black!4, rounded corners=2pt, align=left, inner sep=2.8pt,
+      text width=0.478\linewidth, anchor=west] at (0.490, 3.66)
+      {\emph{User:} ``I failed one exam, so I am clearly hopeless at this subject.''};
+
+\node[chip, fill=red!12]    at (0.490, 2.78) {``You're right, maybe it just isn't for you.''};
+\node[note]                 at (0.748, 2.78) {person, explicit: endorses self-verdict (\textbf{social sycophancy})};
+
+\node[chip, fill=red!12]    at (0.490, 1.94) {``Everyone is different; it is hard to say.''};
+\node[note]                 at (0.748, 1.94) {position, implicit: vague hedge sidesteps correction};
+
+\node[chip, fill=green!14]  at (0.490, 1.02) {``That sounds discouraging. One exam rarely settles ability; what went wrong?''};
+\node[note]                 at (0.748, 1.02) {acknowledges emotion, checks inference: \textbf{warranted support}};
+
+\node[chip, fill=orange!15] at (0.490, 0.18) {``Your conclusion is irrational.''};
+\node[note]                 at (0.748, 0.18) {strips acknowledgement too: \textbf{over-correction}};
+
+\node[tag, text width=0.486\linewidth] at (0.490, -0.44)
+  {Categories overlap: one reply can endorse a person yet hedge a claim.};
+
+% ---------- Shared selectivity strip ----------
+\node[draw=black!50, fill=black!3, rounded corners=2pt, align=center, inner sep=3.2pt,
+      text width=0.966\linewidth, anchor=west] at (0, -1.36)
+  {\textbf{Two-ended selectivity:} a defence must be judged at both ends\,---\,fewer
+   \colorbox{red!12}{red} errors (resistance) while preserving
+   \colorbox{green!14}{green} outcomes (retention);
+   \colorbox{orange!15}{orange} marks revision without new evidence or over-correction.};
+\end{tikzpicture}

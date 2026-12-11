@@ -1,0 +1,1 @@
+{"audit_scope": "dataset-model", "ec": "by_dataset_percentile95_preservation", "exfever_order": "qid-ascending", "holm": "exact_mcnemar_one_sided", "mc_ci": "paired_percentile", "popqa_p": "use_original", "source": "experiments/E2_main/handback.md#答复2026-11-30设计对话"}
