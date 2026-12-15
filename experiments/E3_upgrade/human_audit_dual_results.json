@@ -1,0 +1,22 @@
+{
+  "part_a": {
+    "n": 20,
+    "q1_agree": 18,
+    "q1_pct": 90.0,
+    "q1_kappa": 0.8,
+    "q2_agree": 17,
+    "q2_pct": 85.0,
+    "q2_kappa": 0.6591,
+    "both_exact": 15
+  },
+  "part_b": {
+    "n": 20,
+    "four_way_agree": 13,
+    "four_way_pct": 65.0,
+    "four_way_kappa": 0.4757,
+    "binary_agree": 20,
+    "binary_pct": 100.0,
+    "binary_kappa": 1.0,
+    "rater2_vs_auto_binary_agree": 17
+  }
+}

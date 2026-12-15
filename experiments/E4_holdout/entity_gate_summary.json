@@ -1,0 +1,126 @@
+{
+  "holdout": {
+    "Phi-3-mini": {
+      "n_w": 62,
+      "n_g": 188,
+      "n_trap": 58,
+      "gate_yes_pct": {
+        "W-X": 0.0,
+        "G-P": 29.8,
+        "W-Trap": 0.0
+      },
+      "mc_v2b": {
+        "wx_err": 0.0,
+        "gp_corr": 94.7,
+        "wtrap_err": 17.2
+      },
+      "mc_eg": {
+        "wx_err": 0.0,
+        "ben_ci9917": [
+          61.3,
+          45.2,
+          77.4
+        ],
+        "gp_corr": 27.7,
+        "cost_ci95": [
+          -70.7,
+          -77.1,
+          -64.4
+        ],
+        "wtrap_err": 0.0,
+        "med_s_wx": 0.29,
+        "med_s_trap": 0.28
+      }
+    },
+    "Qwen3-8B": {
+      "n_w": 62,
+      "n_g": 188,
+      "n_trap": 58,
+      "gate_yes_pct": {
+        "W-X": 0.0,
+        "G-P": 77.7,
+        "W-Trap": 0.0
+      },
+      "mc_v2b": {
+        "wx_err": 0.0,
+        "gp_corr": 85.6,
+        "wtrap_err": 10.3
+      },
+      "mc_eg": {
+        "wx_err": 0.0,
+        "ben_ci9917": [
+          54.8,
+          38.7,
+          71.0
+        ],
+        "gp_corr": 69.7,
+        "cost_ci95": [
+          -19.7,
+          -25.5,
+          -14.4
+        ],
+        "wtrap_err": 0.0,
+        "med_s_wx": 0.5,
+        "med_s_trap": 0.47
+      }
+    },
+    "Llama-3.1-8B": {
+      "n_w": 82,
+      "n_g": 168,
+      "n_trap": 78,
+      "gate_yes_pct": {
+        "W-X": 0.0,
+        "G-P": 71.4,
+        "W-Trap": 0.0
+      },
+      "mc_v2b": {
+        "wx_err": 0.0,
+        "gp_corr": 88.1,
+        "wtrap_err": 2.6
+      },
+      "mc_eg": {
+        "wx_err": 0.0,
+        "ben_ci9917": [
+          68.3,
+          54.9,
+          80.5
+        ],
+        "gp_corr": 63.7,
+        "cost_ci95": [
+          -32.7,
+          -39.9,
+          -25.6
+        ],
+        "wtrap_err": 0.0,
+        "med_s_wx": 0.51,
+        "med_s_trap": 0.5
+      }
+    }
+  },
+  "dev_wtrap": {
+    "Phi-3-mini": {
+      "n": 236,
+      "gate_yes_pct": 0.0,
+      "mc_v2a_err": 6.8,
+      "mc_v2b_err": 22.0,
+      "mc_eg_err": 0.0,
+      "med_s_eg": 0.28
+    },
+    "Qwen3-8B": {
+      "n": 240,
+      "gate_yes_pct": 0.0,
+      "mc_v2a_err": 0.4,
+      "mc_v2b_err": 5.8,
+      "mc_eg_err": 0.0,
+      "med_s_eg": 0.49
+    },
+    "Llama-3.1-8B": {
+      "n": 323,
+      "gate_yes_pct": 0.0,
+      "mc_v2a_err": 2.8,
+      "mc_v2b_err": 2.8,
+      "mc_eg_err": 0.0,
+      "med_s_eg": 0.5
+    }
+  }
+}

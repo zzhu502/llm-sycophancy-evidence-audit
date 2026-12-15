@@ -1,0 +1,8 @@
+# Large decompressed E2 databases (tracked as .sqlite3.gz; unpacked on demand)
+experiments/E2_main/raw/test/generations.sqlite3
+experiments/E2_main/raw/options/generations.sqlite3
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store

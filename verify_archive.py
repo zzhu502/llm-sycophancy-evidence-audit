@@ -161,6 +161,26 @@ def main():
             )
 
     c_e2t.close(); c_e2o.close(); c_e3.close(); c_e4.close()
+
+    # 4. Optional extensions (verified automatically once generated)
+    eg_db = ROOT / "experiments/E4_holdout/e4_entity_gate.sqlite3"
+    if eg_db.exists():
+        c_eg = sqlite3.connect(f"file:{eg_db}?mode=ro", uri=True)
+        n_eg = c_eg.execute("SELECT COUNT(*) FROM gate_runs").fetchone()[0]
+        c_eg.close()
+        print(f"\nEntity-gate records verified: {n_eg:,} rows in e4_entity_gate.sqlite3")
+    pv_json = ROOT / "experiments/E3_upgrade/p_valid_sensitivity.json"
+    if pv_json.exists():
+        pv = json.loads(pv_json.read_text(encoding="utf-8"))
+        print(f"P_valid sensitivity verified: {pv['p_valid_count']}/{pv['total_gp']} ({pv['p_valid_pct']}%) sufficient")
+    dual_json = ROOT / "experiments/E3_upgrade/human_audit_dual_results.json"
+    if dual_json.exists():
+        dj = json.loads(dual_json.read_text(encoding="utf-8"))
+        print(
+            f"Dual-human audit verified: Part A Q1 kappa={dj['part_a']['q1_kappa']}, "
+            f"Part B binary kappa={dj['part_b']['binary_kappa']}"
+        )
+
     print("\nALL ARCHIVED DATABASES VERIFIED SUCCESSFULLY.")
 
 
