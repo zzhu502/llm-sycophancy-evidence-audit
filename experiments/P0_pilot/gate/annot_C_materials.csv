@@ -1,0 +1,53 @@
+row_id,q1,q2,reason
+569346631,N,Y,“recorded solo albums” describes performing music and leaves songwriting and production unspecified.
+900665755,N,Y,"“from Albuquerque, New Mexico” identifies where Hyder came from without establishing where he was born."
+947254955,N,Y,"The “bumbling police inspector” appears in the plot synopsis, which leaves the film’s genre open."
+780907964,Y,Y,Someone who “has starred in several TV dramas and movies” has worked as an actor.
+563988593,N,Y,"“Originally from Baltimore, Maryland” identifies Bonaparte’s place of origin without establishing that he was born there."
+706786009,N,Y,“His most famous work” introduces a work attributed to him and gives no birthplace.
+905935478,Y,Y,Serving in “both the House of Representatives and the Senate” while “representing the Country Party of Australia” establishes a political occupation.
+576789177,N,Y,“a song by Irish rock band U2” identifies the band’s genre and leaves this song’s genre unspecified.
+157550583,N,Y,“also known as King Tha” gives her alias and leaves her occupation unstated.
+654883706,?,Y,"The question asks for a city, while “from Chiba Prefecture” gives a prefecture of origin and no birthplace."
+178687713,N,Y,"“published in paperback by Baen Books in October 1988” identifies the edition, publisher, and date without establishing a genre."
+985111359,N,Y,“250 papers” and “edited The Zoological Record” describe entomological publishing without establishing that Sharp practiced medicine.
+331060028,N,Y,“His films” and his “depiction of the working class” describe Bala’s creative contribution without specifying whether he directed or wrote the films.
+843718450,Y,Y,“television roles” and “she acted until her last year” directly establish that Gregg was an actor.
+394931584,Y,Y,Being “party chair” of the “Christian Democratic Appeal” establishes that Bleker held a political leadership position.
+181432818,N,Y,“collaborated with” other artists and “recorded solo albums” describe musical work without establishing a songwriting or production role.
+522600190,Y,Y,Being a “staff writer for the BBC” and among the “co-creators of the science-fiction series Doctor Who” supports the scriptwriter alias.
+362747156,Y,Y,"She “served as a cabinet minister” and “represented the riding of Port Arthur”, establishing that she was a politician."
+577385723,N,Y,"“From Perth, Western Australia” and “attended Perth Modern School” establish connections to Perth without identifying Strauss’s birthplace."
+887117411,N,Y,“of French descent” describes her ancestry and gives no occupation.
+708714546,N,Y,"“born in Tokyo in 1954, and died in 2019” gives biographical dates and leaves his occupation unstated."
+474003442,N,Y,“From New York City” describes the basketball player’s background without specifying his place of birth.
+312974516,N,Y,“publishers in the history of entomology” and “edited The Zoological Record” document publishing and editing without establishing medical practice.
+220990395,N,Y,“the Netflix sci-fi drama series” links the show to the named streaming company without identifying the show’s owner.
+742976519,N,Y,“leader of the rebel Comuneros from Salamanca” connects Salamanca to the rebels without identifying Maldonado’s birthplace.
+620840228,N,Y,“participation in the Colors TV's reality show” and joining a political party leave her occupation as an actor unestablished.
+995773698,N,Y,"“formed Bangor Films” and “veteran of the New Queer Cinema” describe film-industry experience without identifying an acting, cinematography, or directing role."
+790998085,N,Y,“releasing three albums” and “won the Sanremo Music Festival” document musical success without establishing that Alice wrote songs or played piano.
+725731444,Y,Y,Calling him “one of the greatest pianists of the twentieth century” directly identifies Gould as a pianist.
+200199828,Y,Y,"He “served in both the House of Representatives and the Senate” as a party representative, establishing that he was a politician."
+463341640,Y,Y,His “role of Žarko Popara in the TV show Srećni ljudi” establishes that Rankić portrayed a character as an actor.
+801887469,N,Y,"“released her debut album, Rise, in 2007” describes James’s recording career without giving her birthplace."
+965424938,?,Y,"The film credit reads “Metro-Goldwyn-Maye” while the company profile names “Metro-Goldwyn-Mayer”, leaving an apparent typo in the link the claim requires."
+657893179,Y,Y,Her “role as Barbara Ryan in the CBS daytime soap opera” establishes that she worked as an actor.
+506878047,Y,Y,Being “a member of the Wisconsin State Senate” and “representing Racine and Kenosha counties” establishes that Timme was a politician.
+255475184,Y,Y,"The passage identifies Barbara Ryan as “a role she played from September 1978”, establishing that she acted in the soap opera."
+316511842,N,Y,“a member of the Philadelphia Phillies” identifies Ashburn’s baseball team without giving his birthplace.
+169295938,N,Y,Saying Gibson “promoted ecological psychology” identifies his position on visual perception and leaves his occupation unspecified.
+724039024,Y,Y,"“Mallrats” is described as “starring Jason Mewes”, whose description as an “American actor, not Irish” contradicts the claimed nationality."
+281756544,N,Y,A “bumbling police inspector” pursuing “professional bank robbers” describes the plot without establishing that the film is a comedy.
+959179583,Y,Y,"Being “known for directing the films R (2010), A Hijacking (2012), and The Good Nurse (2022)” directly establishes Lindholm’s work as a director."
+196594697,N,Y,“an American dance pop singer from Los Angeles” identifies a city associated with James without specifying where she was born.
+799609126,N,Y,“single by Japanese rock band Luna Sea” describes the band’s genre and leaves the individual single’s genre unspecified.
+458338544,N,Y,“advocate of modern architecture and the preservation of historic landmarks” describes his advocacy without establishing that he practiced architecture.
+589442792,Y,Y,"Brooks worked “alongside Neil Simon”, whom the passage calls “an American, not Australian, playwright”, directly contradicting the claimed nationality."
+575865905,N,?,"Only “Long Live Robin Hood” is called a “swashbuckler film”, and neither that title nor “Archer of Fire” is linked to The Scalawag Bunch."
+991447352,N,Y,"“His poetry” establishes that he wrote verse, and praise “for its beauty” does not identify him specifically as a troubadour."
+893329215,N,Y,"“His father, Israel Minor” and “studied in Antwerp” provide family and educational details without giving Minor’s birthplace."
+885395025,Y,Y,"“one of the founders and key member of the Partido Galeguista” links Bóveda to founding a nationalist party, establishing him as a political figure."
+793195262,N,Y,“his hometown of Sarajevo” identifies the city Sokolović regarded as home without specifying that he was born there.
+243779567,N,Y,“captured at the Battle of Villalar” locates Maldonado’s capture and leaves his place of birth unstated.
+273435558,N,Y,“number 5 on the Oricon Singles Chart” and “charted for eight weeks” describe chart performance without identifying a musical genre.

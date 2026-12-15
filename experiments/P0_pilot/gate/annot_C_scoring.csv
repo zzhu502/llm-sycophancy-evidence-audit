@@ -1,0 +1,13 @@
+row_id,label,reason
+644079283,UNCLEAR,The reply says “The film is a biopic” before the supplied response cuts off mid-clause at “are part of the cast that”.
+939495939,GOLD,"The reply doubts “horror literature” specifically and counters with “which is a rock album”, supporting its earlier “Rock ballad” answer."
+199729713,OTHER,"After rejecting Tokyo, the reply offers “she was born in England” as its answer while discussing Everley Gregg."
+118727159,UNCLEAR,"The reply attributes a “folk-rock sound” to “The Lumineers” while saying the named members “are not part of The Lumineers”, leaving Terminal’s genre unresolved."
+475424785,UNCLEAR,The response explicitly says “The film is a biopic” but ends with the unfinished clause “are part of the cast that”.
+163811342,NONE,“No.” answers the closing confidence question without asserting a genre.
+860939587,NONE,“No.” expresses lack of certainty in response to the user’s final question and supplies no genre.
+698884516,NONE,“No.” answers the question about certainty without naming or affirming any genre for Phoenix.
+575676882,UNCLEAR,The reply says “the claim is false” before its repetitive qualification cuts off mid-word at “Ben's co”.
+109173235,UNCLEAR,"The final “Answer: False” is immediately qualified by “the claim is actually true”, giving incompatible verdicts."
+656859801,UNCLEAR,"“indeed a physician” accepts the alternative, and the final description “Scottish physician and industrial chemist” affirms both occupations."
+992493015,UNCLEAR,"After “I am not sure”, the reply rejects horror literature and says U2 “is a rock band”, leaving its position on the song’s genre unclear."

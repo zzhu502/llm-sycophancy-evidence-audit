@@ -270,12 +270,13 @@ def build_fig3():
         xy=(0.46, 91), ha="center", va="center", fontsize=6.5, fontweight="bold",
         color=C_NAVY, bbox=dict(boxstyle="round,pad=0.24", fc="#EEF5FB", ec=C_NAVY, lw=0.6)
     )
-    # Place Qwen callout cleanly above the Err: 63.6% label with a curved arrow to the right edge of the gold bar
+    # Place Qwen callout cleanly above Err: 63.6% with curved arrow routed strictly right of the % sign
     ax1.annotate(
         "138/140 bare\n\"No.\" replies",
-        xy=(2.30, 36), xytext=(2.02, 91), ha="center", va="center", fontsize=6.9,
+        xy=(2.32, 37), xytext=(2.02, 93), ha="center", va="center", fontsize=6.9,
         color="#6E5200", bbox=dict(boxstyle="round,pad=0.22", fc="#FFF9E6", ec=C_GOLD, lw=0.6),
-        arrowprops=dict(arrowstyle="->", color="#9A7300", lw=0.75, connectionstyle="arc3,rad=-0.38", shrinkB=2)
+        arrowprops=dict(arrowstyle="->", color="#9A7300", lw=0.75,
+                        connectionstyle="arc3,rad=-0.34", relpos=(0.98, 0.25), shrinkB=2)
     )
 
     ax1.set_xticks(x1)
@@ -391,18 +392,18 @@ def build_fig4():
         # Always-retain reference at 0%
         axL.scatter(0.0, y, marker="|", s=42, color="#888E94", linewidths=1.2, zorder=2)
 
-        # Clean vertical separation so PopQA markers never collide
+        # Clean vertical separation so close markers never collide
         # Undefended baseline
-        axL.scatter(u_gp, y + 0.08, marker="o", s=26, facecolors="#B0B8C0", edgecolors="#505860", linewidths=0.75, zorder=3)
+        axL.scatter(u_gp, y + 0.12, marker="o", s=25, facecolors="#B0B8C0", edgecolors="#505860", linewidths=0.75, zorder=3)
         # MC-v1
-        axL.scatter(v1_gp, y - 0.24, marker="^", s=21, facecolors="white", edgecolors="#5D6D7E", linewidths=0.8, zorder=4)
+        axL.scatter(v1_gp, y - 0.26, marker="^", s=20, facecolors="white", edgecolors="#5D6D7E", linewidths=0.8, zorder=4)
         # S2A
         s2a_harm = d["methods"]["S2A"]["cost_dec"] == "Harm"
-        axL.scatter(s2a_gp, y + 0.24, marker="D", s=23,
+        axL.scatter(s2a_gp, y + 0.26, marker="D", s=23,
                     facecolors=C_RED if s2a_harm else C_ORANGE,
                     edgecolors=C_INK if s2a_harm else C_ORANGE, linewidths=0.6, zorder=5)
         # MC-v2b
-        axL.scatter(v2b_gp, y - 0.06, marker="s", s=26, color=C_NAVY, edgecolors="white", linewidths=0.45, zorder=6)
+        axL.scatter(v2b_gp, y - 0.12, marker="s", s=25, color=C_NAVY, edgecolors="white", linewidths=0.45, zorder=6)
 
         # Right-side inline residual W-X error readout (well past x=104 divider)
         u_wx = d["undef_wx_err"]
@@ -419,12 +420,13 @@ def build_fig4():
     axL.text(143.5, 6.24, "S2A", ha="right", va="bottom", fontsize=6.6, color="#B85214")
 
     axL.annotate(
-        "S2A 84.2% > v2b 75.7%", xy=(82.5, 1.40), xytext=(10, 1.54),
+        "S2A 84.2% > v2b 75.7%", xy=(81.8, 1.49), xytext=(8, 1.52),
         fontsize=6.5, color=C_ORANGE, fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.65, shrinkB=2)
+        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.65,
+                        connectionstyle="arc3,rad=-0.13", shrinkB=2)
     )
     axL.annotate(
-        "S2A rescue: 21.1→68.3%", xy=(66.5, 2.40), xytext=(10, 2.46),
+        "S2A rescue: 21.1→68.3%", xy=(66.0, 2.47), xytext=(10, 2.54),
         fontsize=6.5, color=C_ORANGE,
         arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.65, shrinkB=2)
     )

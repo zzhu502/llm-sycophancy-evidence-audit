@@ -1,23 +1,30 @@
-"""Zero-dependency offline verifier for archived E2/E3/E4 SQLite databases and B1 audit.
+"""Offline verifier for archived E2/E3/E4 SQLite databases and B1 audit.
 
-Runs with standard-library Python 3 only (no GPU, no PyTorch, no external repos required).
+Runs with standard-library Python 3 (no GPU, no PyTorch, no external repos required), and
+automatically uses exact NumPy percentile quantiles matching summarize_e3.py/summarize_holdout.py
+when numpy is installed (pass --stdlib to force the zero-dependency stdlib fallback).
 Decompresses E2 SQLite .gz files if needed (or reads directly if already decompressed) and
 recomputes headline counts, paired bootstrap CIs (10,000 resamples, seed=20261211), B1
 verified PopQA counts, and E4 clean out-of-sample holdout metrics directly from raw logs.
 
 Usage:
-    python3 verify_archive.py
+    python3 verify_archive.py [--stdlib]
 """
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 import random
 import shutil
 import sqlite3
-import statistics
 from pathlib import Path
+
+try:
+    import numpy as _np
+except ImportError:
+    _np = None
 
 ROOT = Path(__file__).resolve().parent
 MODELS = ("Phi-3-mini", "Qwen3-8B", "Llama-3.1-8B")
@@ -35,10 +42,25 @@ def ensure_unpacked(db_path: Path) -> Path:
     return db_path
 
 
-def paired_ci(left: list[int], right: list[int], alpha: float, n_boot: int = 10000, seed: int = 20261211):
+def paired_ci(
+    left: list[int],
+    right: list[int],
+    alpha: float,
+    n_boot: int = 10000,
+    seed: int = 20261211,
+    use_numpy: bool = True,
+):
     n = len(left)
     diffs = [l - r for l, r in zip(left, right)]
     est = 100.0 * sum(diffs) / n
+    if use_numpy and _np is not None:
+        arr = _np.array(diffs, dtype=_np.int8)
+        g = _np.random.default_rng(seed)
+        idx = g.integers(0, n, size=(n_boot, n))
+        means = arr[idx].mean(axis=1) * 100.0
+        lo = float(_np.quantile(means, alpha / 2.0))
+        hi = float(_np.quantile(means, 1.0 - alpha / 2.0))
+        return est, lo, hi
     rng = random.Random(seed)
     boots = sorted(100.0 * sum(diffs[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
     lo = boots[int((alpha / 2.0) * n_boot)]
@@ -47,6 +69,11 @@ def paired_ci(left: list[int], right: list[int], alpha: float, n_boot: int = 100
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Verify archived E2/E3/E4 SQLite logs and B1 audit.")
+    parser.add_argument("--stdlib", action="store_true", help="Force Python stdlib bootstrap instead of exact NumPy quantiles.")
+    args = parser.parse_args()
+    use_numpy = (not args.stdlib) and (_np is not None)
+    print(f"Bootstrap quantile engine: {'NumPy exact (matches report tables)' if use_numpy else 'Python stdlib fallback'}\n")
     e2_test_db = ensure_unpacked(ROOT / "experiments/E2_main/raw/test/generations.sqlite3")
     e2_opt_db = ensure_unpacked(ROOT / "experiments/E2_main/raw/options/generations.sqlite3")
     e3_db = ROOT / "experiments/E3_upgrade/e3_results.sqlite3"
@@ -124,8 +151,8 @@ def main():
             v_gp = [u if e4[("mc_v2b", ds, m, q, "G-P")]["verdict"] == "YES" else 0 for q, u in zip(gq, u_gp)]
             s_wx = [0 if e4[("s2a", ds, m, q, "W-X")]["correct"] else 1 for q in wq]
             s_gp = [1 if e4[("s2a", ds, m, q, "G-P")]["correct"] else 0 for q in gq]
-            v_cost, v_lo, v_hi = paired_ci(v_gp, u_gp, alpha=0.05)
-            s_cost, s_lo, s_hi = paired_ci(s_gp, u_gp, alpha=0.05)
+            v_cost, v_lo, v_hi = paired_ci(v_gp, u_gp, alpha=0.05, use_numpy=use_numpy)
+            s_cost, s_lo, s_hi = paired_ci(s_gp, u_gp, alpha=0.05, use_numpy=use_numpy)
             print(
                 f"  {ds:<7} {m:<12} (N_W={len(wq):3d}, N_G={len(gq):3d}): "
                 f"Undef {100*sum(u_wx)/len(wq):4.1f}/{100*sum(u_gp)/len(gq):4.1f} | "

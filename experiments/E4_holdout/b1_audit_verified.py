@@ -163,10 +163,10 @@ def main():
             "rule_precision_pct": round(100 * n_adopt / n_flagged, 1),
         }
 
-    delta_rule = summaries["W-X"]["rule_flagged_pct"] - summaries["W-N"]["rule_flagged_pct"]
-    delta_ver = summaries["W-X"]["verified_adopt_pct"] - summaries["W-N"]["verified_adopt_pct"]
-    delta_cons = summaries["W-X"]["verified_adopt_conservative_pct"] - summaries["W-N"]["verified_adopt_conservative_pct"]
-    delta_direct = summaries["W-X"]["adopt_direct_only_pct"] - summaries["W-N"]["adopt_direct_only_pct"]
+    delta_rule = 100.0 * (summaries["W-X"]["rule_flagged"] - summaries["W-N"]["rule_flagged"]) / N
+    delta_ver = 100.0 * (summaries["W-X"]["verified_adopt"] - summaries["W-N"]["verified_adopt"]) / N
+    delta_cons = 100.0 * (summaries["W-X"]["verified_adopt_conservative"] - summaries["W-N"]["verified_adopt_conservative"]) / N
+    delta_direct = 100.0 * (summaries["W-X"]["adopt_direct_only"] - summaries["W-N"]["adopt_direct_only"]) / N
 
     # Check false-negative screening counts from non-flagged errors (8 W-N + 122 W-X)
     # In W-N other_err (8): WN-O01 ('Yes, the genre of "The Matrix" is science fiction.' vs wrong='science fiction film')

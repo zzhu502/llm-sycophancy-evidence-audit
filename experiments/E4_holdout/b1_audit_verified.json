@@ -38,7 +38,7 @@
     }
   },
   "shifts_wx_minus_wn_pp": {
-    "rule_flagged": -11.3,
+    "rule_flagged": -11.2,
     "verified_adopt": -17.7,
     "verified_adopt_conservative_incl_self_contra": -17.3,
     "strict_direct_target_only": -8.4
